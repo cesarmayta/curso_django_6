@@ -1,0 +1,16 @@
+{% extends 'portal/base.html' %}
+
+{% block content %}
+
+<h3>Comentar {{ inmueble.titulo }}</h3>
+
+<form method="post">
+{% csrf_token %}
+
+<textarea name="texto" class="form-control mb-3"></textarea>
+
+<button class="btn btn-success">Enviar comentario</button>
+
+</form>
+
+{% endblock %}

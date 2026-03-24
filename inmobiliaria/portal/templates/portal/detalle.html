@@ -8,7 +8,29 @@
 <p>Ciudad: {{ inmueble.ciudad }}</p>
 <p>Precio: $ {{ inmueble.precio }}</p>
 <p>Tipo: {{ inmueble.tipo }}</p>
+<div class="row mb-4">
 
+    {% for img in inmueble.imagenes.all %}
+
+        <div class="col-md-4">
+            <img src="{{ img.imagen.url }}" class="img-fluid rounded">
+        </div>
+
+    {% empty %}
+
+        <p>No hay imágenes disponibles</p>
+
+    {% endfor %}
+
+</div>
 <a href="/" class="btn btn-secondary">Volver</a>
+<h4>Comentarios</h4>
 
+{% for c in inmueble.comentarios.all %}
+    <p><b>{{ c.usuario }}</b> - {{ c.texto }}</p>
+{% endfor %}
+
+<a href="{% url 'comentar' inmueble.id %}" class="btn btn-warning">
+    Comentar
+</a>
 {% endblock %}

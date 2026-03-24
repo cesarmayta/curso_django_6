@@ -1,0 +1,17 @@
+{% extends 'portal/base.html' %}
+
+{% block content %}
+
+<h2>Login</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <input name="username" class="form-control mb-2" placeholder="Usuario">
+    <input name="password" type="password" class="form-control mb-2" placeholder="Password">
+
+    <button class="btn btn-primary">Ingresar</button>
+
+</form>
+
+{% endblock %}
